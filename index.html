@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Forest</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%8C%B3</text></svg>">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="scene">
+  <div class="stars"></div>
+  <main class="app">
+    <h1>Focus Forest</h1>
+    <p class="subtitle">Grow a tree by staying focused. Leave the tab or give up, and it withers.</p>
+
+    <div class="tree-stage">
+      <svg id="tree-svg" viewBox="0 0 200 220" class="tree">
+        <ellipse cx="100" cy="205" rx="70" ry="10" class="ground" />
+        <g id="tree-wrapper" class="tree-wrapper">
+          <rect id="trunk" x="96" y="203" width="8" height="2" rx="3" class="trunk" />
+          <g id="canopy" class="canopy">
+            <circle id="leaf-left" cx="80" cy="150" r="0" class="leaf" />
+            <circle id="leaf-right" cx="120" cy="150" r="0" class="leaf" />
+            <circle id="leaf-main" cx="100" cy="140" r="0" class="leaf" />
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="status">
+      <div id="timer-display" class="timer-display">25:00</div>
+      <div id="status-message" class="status-message">Set a duration and start focusing.</div>
+    </div>
+
+    <div class="duration-picker" id="duration-picker">
+      <button class="preset" data-minutes="15">15m</button>
+      <button class="preset active" data-minutes="25">25m</button>
+      <button class="preset" data-minutes="50">50m</button>
+      <label class="custom-duration">
+        <input type="number" id="custom-minutes" min="1" max="180" value="25" />
+        min
+      </label>
+    </div>
+
+    <div class="controls">
+      <button id="start-btn" class="btn primary">Start</button>
+      <button id="giveup-btn" class="btn danger" disabled>Give up</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span id="current-streak">0</span><label>Current streak</label></div>
+      <div class="stat"><span id="best-streak">0</span><label>Best streak</label></div>
+      <div class="stat"><span id="total-trees">0</span><label>Trees grown</label></div>
+    </div>
+
+    <div class="forest-section">
+      <h2 class="forest-title">Your Forest</h2>
+      <p class="forest-empty" id="forest-empty">No trees yet — finish a session to plant your first one.</p>
+      <div id="forest-grid" class="forest-grid"></div>
+    </div>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
