@@ -25,6 +25,7 @@ const MAX_LEAF_SIDE = 16;
 let durationSeconds = 25 * 60;
 let remainingSeconds = durationSeconds;
 let timerInterval = null;
+let resetTimeout = null;
 let running = false;
 
 function loadState() {
@@ -140,6 +141,7 @@ function tick() {
 }
 
 function startSession() {
+  clearTimeout(resetTimeout);
   durationSeconds = getSelectedMinutes() * 60;
   remainingSeconds = durationSeconds;
   running = true;
@@ -171,7 +173,7 @@ function completeSession() {
   playChime();
   setControlsRunning(false);
 
-  setTimeout(() => {
+  resetTimeout = setTimeout(() => {
     canopyEl.classList.remove("grown");
     resetTreeVisual();
     statusMessage.textContent = "Set a duration and start focusing.";
@@ -194,7 +196,7 @@ function failSession(reason) {
   renderStats();
   setControlsRunning(false);
 
-  setTimeout(() => {
+  resetTimeout = setTimeout(() => {
     resetTreeVisual();
     statusMessage.textContent = "Set a duration and start focusing.";
   }, 1700);
